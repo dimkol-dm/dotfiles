@@ -34,6 +34,10 @@
       "skills": ["create-pr", "review-fixes"]
     },
     {
+      "package": "dimkol-dm/pepper",
+      "skills": ["pepper"]
+    },
+    {
       "package": "DietrichGebert/ponytail",
       "skills": ["ponytail", "ponytail-review"]
     }
