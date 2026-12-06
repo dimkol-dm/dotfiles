@@ -12,6 +12,7 @@ DOTFILES_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 . "$DOTFILES_ROOT/scripts/asdf.sh"
 . "$DOTFILES_ROOT/scripts/skills.sh"
 . "$DOTFILES_ROOT/scripts/graphify.sh"
+. "$DOTFILES_ROOT/scripts/gwscli.sh"
 . "$DOTFILES_ROOT/scripts/playwright-cli.sh"
 . "$DOTFILES_ROOT/scripts/macos.sh"
 
@@ -33,6 +34,7 @@ install_brew_bundle
 install_asdf_tools
 install_skills
 install_graphify
+install_gwscli
 install_playwright_cli
 reload_zsh
 
