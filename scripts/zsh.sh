@@ -3,6 +3,21 @@ install_oh_my_zsh() {
   # shellcheck disable=SC2016 # defer expansion to eval
   install_if_missing "Oh My Zsh" '[[ -d "${HOME}/.oh-my-zsh" ]]' \
     'sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended && install_oh_my_zsh_plugins'
+
+  fix_oh_my_zsh_permissions
+}
+
+fix_oh_my_zsh_permissions() {
+  info "Securing Oh My Zsh completion directory permissions..."
+
+  # oh-my-zsh.sh creates cache/completions on first shell start with umask-derived
+  # permissions; if umask is permissive (000) the dir is group/other-writable and
+  # compaudit refuses to load completions. Create it here with safe perms instead.
+  local completions_dir="$HOME/.oh-my-zsh/cache/completions"
+  mkdir -p "$completions_dir"
+  chmod g-w,o-w "$completions_dir"
+
+  success "Oh My Zsh completion directory permissions secured"
 }
 
 install_oh_my_zsh_plugins() {
