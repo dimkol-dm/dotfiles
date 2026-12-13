@@ -92,6 +92,15 @@ jobs:
 
           echo "=== Oh My Zsh ==="
           test -d ~/.oh-my-zsh && echo "✅ Oh My Zsh installed"
+          test -d ~/.oh-my-zsh/cache/completions || { echo "❌ completions cache dir missing"; exit 1; }
+          echo "✅ completions cache dir exists"
+          if find ~/.oh-my-zsh/cache/completions -maxdepth 0 \( -perm -g+w -o -perm -o+w \) -print -quit | grep -q .; then
+            echo "❌ completions cache dir is group/other-writable:"
+            ls -ld ~/.oh-my-zsh/cache/completions
+            exit 1
+          else
+            echo "✅ completions cache dir permissions secure"
+          fi
 
           echo "=== Skills ==="
           test -d ~/.agents/skills && echo "✅ skills dir OK"
