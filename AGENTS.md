@@ -68,10 +68,9 @@ Default pipeline for a feature branch, unless the task says otherwise:
 2. Write with ponytail ON — minimal code, no speculative abstraction. Frontend:
    keep modern-web-guidance + the stack's best-practices skill active (they govern
    correctness, ponytail governs size).
-3. Clean: /simplify (Claude Code) — one pass, not several.
-4. Gate: code-review — Standards + Spec.
-5. Draft: create-pr.
-6. Iterate: review-fixes on review comments.
+3. Gate: code-review — Standards + Spec. A few rounds are possible. Depends on changes size.
+4. Draft: create-pr.
+5. Iterate: review-fixes on review comments.
 
 Reach for these only on their trigger, not per-PR: diagnosing-bugs (broken),
 resolving-merge-conflicts (conflict), improve-codebase-architecture / codebase-design
